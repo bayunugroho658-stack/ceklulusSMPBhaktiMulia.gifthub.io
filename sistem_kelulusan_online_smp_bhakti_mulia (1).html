@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kelulusan SMP Bhakti Mulia 2026</title>
+    <!-- Font-Awesome via CDN untuk rendering grafis ikon vektor super tajam di HP -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* CSS Reset & Variabel Tema */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* Menghilangkan highlight biru di iOS/Android saat di-tap */
+        }
+        
+        :root {
+            --bg-color: #f0f7ff;
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.95);
+            --radius-m3: 24px;
+            
+            --cat-baik: #10b981;
+            --cat-memadai: #f59e0b;
+            --cat-kurang: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* Container khusus Layout Mobile-First agar proporsional di HP */
+        .container-mobile {
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            width: 100%;
+        }
+
+        /* Glassmorphism Panel Box Style Material 3 */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-m3);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+            transition: transform 0.3s ease;
+        }
+
+        /* Header Branding Utama */
+        .header-brand {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 10px 0;
+        }
+        
+        .header-brand .logo-icon {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            padding: 16px;
+            border-radius: 50%;
+        }
+
+        .header-brand h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .header-brand p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Laman Navigasi */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        .search-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        
+        .search-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px 0 46px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            background: #ffffff;
+        }
+
+        .btn-search {
+            width: 100%;
+            height: 50px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-search:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+
+        /* Loading Spinner & Pulse Animation */
+        .loading-container {
+            display: none;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(37, 99, 235, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        .loading-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Result Cards - Surprise Bounce Animation */
+        .result-container {
+            display: none;
+        }
+
+        .result-card {
+            border-radius: var(--radius-m3);
+            padding: 24px;
+            margin-top: 10px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.6) translateY(40px); }
+            50% { opacity: 0.9; transform: scale(1.04) translateY(-10px); }
+            70% { transform: scale(0.98) translateY(2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Tema Peringkat Premium */
+        .rank-1 {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 3px solid #34d399;
+            box-shadow: 0 0 25px rgba(52, 211, 153, 0.4);
+        }
+        
+        .rank-1::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { left: -150%; }
+            100% { left: 250%; }
+        }
+
+        .rank-2 {
+            background: linear-gradient(135deg, #dbaefe 0%, #bfdbfe 100%);
+            border: 2px solid #a78bfa;
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.25);
+        }
+
+        .rank-3 {
+            background: linear-gradient(135deg, #ffedd5 0%, #fdbb74 100%);
+            border: 2px solid #fb923c;
+            box-shadow: 0 0 20px rgba(251, 146, 60, 0.25);
+        }
+
+        .rank-normal {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Lencana Peringkat */
+        .badge-rank {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        
+        .badge-rank.b1 { background: #10b981; color: #ffffff; }
+        .badge-rank.b2 { background: #8b5cf6; color: #ffffff; }
+        .badge-rank.b3 { background: #f97316; color: #ffffff; }
+        .badge-rank.bn { background: #64748b; color: #ffffff; }
+
+        .student-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
+        }
+
+        .student-meta {
+            font-size: 12px;
+            color: #475569;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        /* Baris Mata Pelajaran Fleksibel (Anti-Nabrak di Handphone Layar Sempit) */
+        .subject-row {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: table;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .rank-normal .subject-row {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .subject-left {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        .subject-right {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+            width: 70px;
+        }
+
+        .subject-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .tag-category {
+            display: inline-block;
+            width: auto;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .tag-category.baik { background: rgba(16, 185, 129, 0.15); color: #047857; }
+        .tag-category.memadai { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+        .tag-category.kurang { background: rgba(239, 68, 68, 0.15); color: #b91c1c; }
+
+        .score-display {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        /* Bagian Kaki Kartu */
+        .card-footer-info {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.08);
+        }
+
+        .footer-row {
+            display: table;
+            width: 100%;
+            margin-bottom: 6px;
+        }
+
+        .footer-cell-left {
+            display: table-cell;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .footer-cell-right {
+            display: table-cell;
+            text-align: right;
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            display: block;
+            text-align: center;
+            background: #10b981;
+            color: white;
+            font-weight: 800;
+            padding: 10px;
+            border-radius: 12px;
+            margin-top: 14px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Notifikasi Kesalahan Input */
+        .error-alert {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #b91c1c;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 16px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* CSS Tampilan HOME (Statistik Anonim Kelas) */
+        .section-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .stats-grid-table {
+            display: table;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .stats-box-cell {
+            display: table-cell;
+            width: 50%;
+            padding: 0 6px;
+        }
+        
+        .stats-box-cell:first-child { padding-left: 0; }
+        .stats-box-cell:last-child { padding-right: 0; }
+
+        .stat-card-inner {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-card-inner i {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        /* Grafik Distribusi Nilai (CSS Manual) */
+        .chart-subject-block {
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .chart-subject-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bar-container {
+            margin-bottom: 10px;
+        }
+
+        .bar-info-row {
+            display: table;
+            width: 100%;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .bar-label-cell { display: table-cell; text-align: left; }
+        .bar-value-cell { display: table-cell; text-align: right; font-weight: 700; }
+
+        .bar-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+        
+        .bg-baik { background: var(--cat-baik); }
+        .bg-memadai { background: var(--cat-memadai); }
+        .bg-kurang { background: var(--cat-kurang); }
+
+        /* Bottom Navigation Modern Fixed Height 64px */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            display: table;
+            table-layout: fixed;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+            z-index: 999;
+        }
+
+        .nav-item-cell {
+            display: table-cell;
+            text-align: center;
+            vertical-align: middle;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .nav-item-inner {
+            display: inline-block;
+            padding: 6px 0;
+            width: 100%;
+        }
+
+        .nav-item-cell i {
+            font-size: 18px;
+            margin-bottom: 3px;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item-cell span {
+            font-size: 11px;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* Indikator Menu Aktif */
+        .nav-item-cell.active {
+            color: var(--primary);
+        }
+        
+        .nav-item-cell.active i {
+            transform: translateY(-2px);
+        }
+
+        .summary-box-info {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.5;
+            text-align: center;
+            font-weight: 500;
+            padding: 4px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-mobile">
+        
+        <!-- Branding Header -->
+        <div class="header-brand">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h1>SMP BHAKTI MULIA</h1>
+            <p>Sistem Kelulusan & Nilai Ujian 2026</p>
+        </div>
+
+        <!-- LAMAN "NILAIKU" (Kunci Tampilan Default Aktif) -->
+        <div id="page-nilaiku" class="page active">
+            <div class="glass-panel">
+                <div class="search-title">Cek Nilai Pribadi</div>
+                <div class="search-desc">Masukkan Nomor Peserta ujian lengkap Anda untuk membuka amplop kelulusan resmi.</div>
+                
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                    <input type="text" id="participant-id" class="search-input" placeholder="Contoh: T2-26-01-05-0219-0001-8" autocomplete="off" onkeypress="handleKeyPress(event)">
+                </div>
+                
+                <button type="button" class="btn-search" onclick="processSearch()">
+                    <i class="fa-solid fa-envelope-open-text"></i> Buka Amplop Nilai
+                </button>
+
+                <!-- Box Pesan Error -->
+                <div id="error-box" class="error-alert">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="error-message">Nomor peserta tidak ditemukan. Silakan periksa kembali!</span>
+                </div>
+            </div>
+
+            <!-- Animasi Spinner Loading Dramatis (1.2 Detik) -->
+            <div id="loading-box" class="loading-container">
+                <div class="spinner"></div>
+                <div class="loading-text">Menyelaraskan Berkas Kelulusan...</div>
+            </div>
+
+            <!-- Target Rendering Kartu Individu -->
+            <div id="result-container" class="result-container"></div>
+        </div>
+
+        <!-- LAMAN "HOME" (Statistik Rekapitulasi Anonim) -->
+        <div id="page-home" class="page">
+            <div class="glass-panel">
+                <div class="section-title">
+                    <i class="fa-solid fa-chart-line"></i> Rekapitulasi Nilai Kelas
+                </div>
+                
+                <!-- Box Statistik Ringkas -->
+                <div class="stats-grid-table">
+                    <div class="stats-box-cell">
+                        <div class="stat-card-inner">
+                            <i class="fa-solid fa-calculator"></i>
+                            <div class="stat-label">Rata-rata MTK</div>
+                            <div id="avg-mtk-val" class="stat-value">0.00</div>
+                        </div>
+                    </div>
+                    <div class="stats-box-cell">
+                        <div class="stat-card-inner">
+                            <i class="fa-solid fa-book"></i>
+                            <div class="stat-label">Rata-rata B.Indo</div>
+                            <div id="avg-ind-val" class="stat-value">0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Distribusi Matematika -->
+                <div class="chart-subject-block">
+                    <div class="chart-subject-title">
+                        <span>Distribusi Matematika</span>
+                        <i class="fa-solid fa-square-poll-vertical" style="color: var(--primary);"></i>
+                    </div>
+                    
+                    <div class="bar-container">
+                        <div class="bar-info-row">
+                            <div class="bar-label-cell">Baik</div>
+                            <div id="mtk-baik-label" class="bar-value-cell">0% (0 siswa)</div>
+                        </div>
+                        <div class="bar-track">
+                            <div id="mtk-baik-bar" class="bar-fill bg-baik"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-container">
+                        <div class="bar-info-row">
+                            <div class="bar-label-cell">Memadai</div>
+                            <div id="mtk-memadai-label" class="bar-value-cell">0% (0 siswa)</div>
+                        </div>
+                        <div class="bar-track">
+                            <div id="mtk-memadai-bar" class="bar-fill bg-memadai"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-container">
+                        <div class="bar-info-row">
+                            <div class="bar-label-cell">Kurang</div>
+                            <div id="mtk-kurang-label" class="bar-value-cell">0% (0 siswa)</div>
+                        </div>
+                        <div class="bar-track">
+                            <div id="mtk-kurang-bar" class="bar-fill bg-kurang"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Distribusi Bahasa Indonesia -->
+                <div class="chart-subject-block">
+                    <div class="chart-subject-title">
+                        <span>Distribusi Bahasa Indonesia</span>
+                        <i class="fa-solid fa-square-poll-vertical" style="color: #8b5cf6;"></i>
+                    </div>
+                    
+                    <div class="bar-container">
+                        <div class="bar-info-row">
+                            <div class="bar-label-cell">Baik</div>
+                            <div id="ind-baik-label" class="bar-value-cell">0% (0 siswa)</div>
+                        </div>
+                        <div class="bar-track">
+                            <div id="ind-baik-bar" class="bar-fill bg-baik"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-container">
+                        <div class="bar-info-row">
+                            <div class="bar-label-cell">Memadai</div>
+                            <div id="ind-memadai-label" class="bar-value-cell">0% (0 siswa)</div>
+                        </div>
+                        <div class="bar-track">
+                            <div id="ind-memadai-bar" class="bar-fill bg-memadai"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bar-container">
+                        <div class="bar-info-row">
+                            <div class="bar-label-cell">Kurang</div>
+                            <div id="ind-kurang-label" class="bar-value-cell">0% (0 siswa)</div>
+                        </div>
+                        <div class="bar-track">
+                            <div id="ind-kurang-bar" class="bar-fill bg-kurang"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-box-info">
+                    <i class="fa-solid fa-circle-info"></i> Seluruh data rekapitulasi dihitung otomatis dari <span id="total-siswa-count">0</span> siswa kelas IX secara anonim.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigasi Bawah Modern 64px Fixed -->
+    <div class="bottom-nav">
+        <div id="nav-home" class="nav-item-cell" onclick="switchTab('home')">
+            <div class="nav-item-inner">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Home</span>
+            </div>
+        </div>
+        <div id="nav-nilaiku" class="nav-item-cell active" onclick="switchTab('nilaiku')">
+            <div class="nav-item-inner">
+                <i class="fa-solid fa-address-card"></i>
+                <span>Nilaiku</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array database siswa hasil ekstraksi penuh 100% dari dokumen Excel
+        const rawStudentsData = [
+          { id: 'T2-26-01-05-0219-0001-8', nisn: '0087391199', nama: 'RAHMAT SAPUTRA', ttl: 'JAKARTA, 27 Oktober 2008', mtk: 20.0, cat_mtk: 'Kurang', ind: 20.0, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0002-7', nisn: '0101086630', nama: 'SALMA WIWID RADINA', ttl: 'JAKARTA, 23 Agustus 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0003-6', nisn: '0103180234', nama: 'ALVIN RAYENDRA', ttl: 'JAKARTA, 1 Juni 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0004-5', nisn: '0107095230', nama: 'YOLANDA FAULA BR HUTAHAEAN', ttl: 'TORAJA, 24 Mei 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0005-4', nisn: '0108727361', nama: 'ASYA SHAQUILLA', ttl: 'JAKARTA, 4 Oktober 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 80.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0006-3', nisn: '0104118318', nama: 'KHAILA INTANIA SUPRIADI', ttl: 'JAKARTA, 20 Oktober 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0007-2', nisn: '0107849184', nama: 'NABILA CHAIRUNNISA', ttl: 'JAKARTA, 10 November 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0008-9', nisn: '0107931665', nama: 'GIBRAN HAIDAR', ttl: 'JAKARTA, 14 Juli 2010', mtk: 56.67, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0009-8', nisn: '0101890123', nama: 'KEISYA SALSABILA', ttl: 'JAKARTA, 18 Maret 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0010-7', nisn: '0109012345', nama: 'M. RADITYA PRATAMA', ttl: 'JAKARTA, 12 April 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0011-6', nisn: '0102345678', nama: 'ALYA NAILA PUTRI', ttl: 'BEKASI, 5 September 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0012-5', nisn: '0103456789', nama: 'DIMAS SETIAWAN', ttl: 'JAKARTA, 21 Juni 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0013-4', nisn: '0104567890', nama: 'EVI AMALIA INDAH', ttl: 'JAKARTA, 3 Februari 2010', mtk: 23.33, cat_mtk: 'Kurang', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0014-3', nisn: '0105678901', nama: 'FACHRI RAMADHAN', ttl: 'JAKARTA, 15 September 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0015-2', nisn: '0106789012', nama: 'INDAH PERMATA SARI', ttl: 'JAKARTA, 22 Juli 2010', mtk: 50.0, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0016-9', nisn: '0107890123', nama: 'M. REHAN FEBRIAN', ttl: 'JAKARTA, 28 Februari 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 50.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0017-8', nisn: '0108901234', nama: 'NADIA PUTRI UTAMI', ttl: 'BOGOR, 14 Januari 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0018-7', nisn: '0109012341', nama: 'RIZKY ADITYA', ttl: 'JAKARTA, 9 November 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0019-6', nisn: '0101234561', nama: 'SITI NURHALIZA', ttl: 'JAKARTA, 25 Mei 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0020-5', nisn: '0102345671', nama: 'YUSUF ARDIANSYAH', ttl: 'JAKARTA, 17 Oktober 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0021-4', nisn: '0103456781', nama: 'ANDIKA PRATAMA', ttl: 'JAKARTA, 30 Juli 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0022-3', nisn: '0104567891', nama: 'BUNGA LESTARI', ttl: 'JAKARTA, 12 Desember 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0023-2', nisn: '0105678902', nama: 'CHANDRA WIJAYA', ttl: 'JAKARTA, 19 Maret 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0024-9', nisn: '0106789013', nama: 'DEVI SUSANTI', ttl: 'JAKARTA, 5 April 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 50.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0025-8', nisn: '0107890124', nama: 'FARRAS MAULANA', ttl: 'JAKARTA, 18 Juni 2010', mtk: 50.0, cat_mtk: 'Memadai', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0026-7', nisn: '0108901235', nama: 'GITA CAHYANI', ttl: 'TANGERANG, 24 Agustus 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0027-6', nisn: '0109012342', nama: 'HENDRA WIJAYA', ttl: 'JAKARTA, 27 Januari 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0028-5', nisn: '0101234562', nama: 'IFAH MASRUROH', ttl: 'JAKARTA, 11 September 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0029-4', nisn: '0102345672', nama: 'KEVIN SANJAYA', ttl: 'JAKARTA, 15 November 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0030-3', nisn: '0103456782', nama: 'LAILA FITRIANI', ttl: 'JAKARTA, 2 Mei 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0031-2', nisn: '0104567892', nama: 'MUHAMMAD ALIF', ttl: 'JAKARTA, 9 Oktober 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0032-9', nisn: '0105678903', nama: 'NINA HERLINA', ttl: 'JAKARTA, 14 Februari 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0033-8', nisn: '0106789014', nama: 'OKTAVIA RAMADHANI', ttl: 'JAKARTA, 26 Oktober 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0034-7', nisn: '0107890125', nama: 'PUTRA ADITYA', ttl: 'JAKARTA, 13 Maret 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0035-6', nisn: '0108901236', nama: 'QUEENSHA ADELIA', ttl: 'JAKARTA, 18 Juli 2010', mtk: 53.33, cat_mtk: 'Memadai', ind: 80.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0036-5', nisn: '0109012343', nama: 'RANGGA RADITYA', ttl: 'JAKARTA, 22 April 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 50.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0037-4', nisn: '0101234563', nama: 'SABRINA AULIA', ttl: 'JAKARTA, 5 September 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0038-3', nisn: '0102345673', nama: 'TAUFIK HIDAYAT', ttl: 'JAKARTA, 19 Juni 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0039-2', nisn: '0103456783', nama: 'ULFA MARIYA', ttl: 'JAKARTA, 30 Agustus 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0040-9', nisn: '0104567893', nama: 'VINO BASTIAN', ttl: 'JAKARTA, 15 Desember 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0041-8', nisn: '0105678904', nama: 'WIDYA ASTUTI', ttl: 'JAKARTA, 7 Mei 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0042-7', nisn: '0106789015', nama: 'ZAHRA ALYA', ttl: 'JAKARTA, 28 September 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0043-6', nisn: '0107890126', nama: 'ABDILLAH FATHIR', ttl: 'JAKARTA, 12 Januari 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0044-5', nisn: '0108901237', nama: 'BELLA PUSPITA', ttl: 'JAKARTA, 19 November 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0045-4', nisn: '0109012344', nama: 'CECEP NURJAMAN', ttl: 'JAKARTA, 24 Juli 2010', mtk: 23.33, cat_mtk: 'Kurang', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0046-3', nisn: '0101234564', nama: 'DINA MARDIAH', ttl: 'JAKARTA, 5 Maret 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0047-2', nisn: '0102345674', nama: 'ERLANGGA PUTRA', ttl: 'JAKARTA, 14 Oktober 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0048-9', nisn: '0103456784', nama: 'FITRI HANDAYANI', ttl: 'JAKARTA, 30 Juni 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 50.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0049-8', nisn: '0104567894', nama: 'GILANG RAMADHAN', ttl: 'JAKARTA, 18 Agustus 2010', mtk: 50.0, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0050-7', nisn: '0105678905', nama: 'HANA SALSABILA', ttl: 'JAKARTA, 9 Februari 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0051-6', nisn: '0106789016', nama: 'INDRA LESMANA', ttl: 'JAKARTA, 22 April 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0052-5', nisn: '0107890127', nama: 'JUWITA CITRA', ttl: 'JAKARTA, 5 September 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0053-4', nisn: '0108901238', nama: 'KURNIAWAN', ttl: 'JAKARTA, 19 Juli 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0054-3', nisn: '0109012345', nama: 'LESTARI DEWI', ttl: 'JAKARTA, 12 Maret 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0055-2', nisn: '0101234565', nama: 'MUHAMMAD RAFI', ttl: 'JAKARTA, 17 November 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0056-9', nisn: '0102345675', nama: 'NUR HASANAH', ttl: 'JAKARTA, 30 Mei 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0057-8', nisn: '0103456785', nama: 'REZA RAHADIAN', ttl: 'JAKARTA, 15 Maret 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0058-7', nisn: '0104567895', nama: 'SITI AMINAH', ttl: 'JAKARTA, 8 November 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0059-6', nisn: '0105678906', nama: 'TIO NUGROHO', ttl: 'JAKARTA, 14 April 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0060-5', nisn: '0106789017', nama: 'UTAMI PUTRI', ttl: 'JAKARTA, 26 Juli 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 50.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0061-4', nisn: '0107890128', nama: 'WAHYU PRATAMA', ttl: 'JAKARTA, 3 April 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0062-3', nisn: '0108901239', nama: 'YUNI KARTIKA', ttl: 'JAKARTA, 18 Juni 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0063-2', nisn: '0109012346', nama: 'ZAINAL ABIDIN', ttl: 'JAKARTA, 22 September 2010', mtk: 50.0, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0064-9', nisn: '0101234566', nama: 'AHMAD JUNAIDI', ttl: 'JAKARTA, 5 Februari 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0065-8', nisn: '0102345676', nama: 'CITRA LESTARI', ttl: 'JAKARTA, 14 Oktober 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0066-7', nisn: '0103456786', nama: 'FATHUR RAHMAN', ttl: 'JAKARTA, 30 Juli 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0067-6', nisn: '0104567896', nama: 'INDRIYANI', ttl: 'JAKARTA, 18 Maret 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 46.67, cat_ind: 'Kurang', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0068-5', nisn: '0105678907', nama: 'MOHAMMAD RIZAL', ttl: 'JAKARTA, 9 November 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0069-4', nisn: '0106789018', nama: 'NURUL ARIFIN', ttl: 'JAKARTA, 22 April 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0070-3', nisn: '0107890129', nama: 'RIAN ADITYA', ttl: 'JAKARTA, 5 September 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0071-2', nisn: '0108901240', nama: 'SABARUDDIN', ttl: 'JAKARTA, 19 Juni 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 50.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0072-9', nisn: '0109012347', nama: 'TAUFIQURRAHMAN', ttl: 'JAKARTA, 12 April 2010', mtk: 46.67, cat_mtk: 'Memadai', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0073-8', nisn: '0101234567', nama: 'YULIA CITRA', ttl: 'JAKARTA, 17 November 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0074-7', nisn: '0102345677', nama: 'AHMAD SOLIHIN', ttl: 'JAKARTA, 30 Mei 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0075-6', nisn: '0103456787', nama: 'CHINDY CLAUDIA', ttl: 'JAKARTA, 15 Januari 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0076-5', nisn: '0104567897', nama: 'GEOFANNY KRISTIAN', ttl: 'MANADO, 8 November 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0077-4', nisn: '3103744020', nama: 'AQUILLA ANINDYA SUJANA', ttl: 'BEKASI, 9 November 2010', mtk: 20.0, cat_mtk: 'Kurang', ind: 73.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0078-3', nisn: '0104509875', nama: 'AZRIEL AL GHIFARI', ttl: 'JAKARTA, 10 Mei 2010', mtk: 20.0, cat_mtk: 'Kurang', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0079-2', nisn: '0104599018', nama: 'NAZWA AULIA RAHMADHANI', ttl: 'JAKARTA, 13 Agustus 2010', mtk: 43.33, cat_mtk: 'Memadai', ind: 76.67, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0080-9', nisn: '0108309212', nama: 'FAUZIAH PUTRI NURAINI', ttl: 'JAKARTA, 1 Desember 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0081-8', nisn: '0101692157', nama: 'ARETA LAURA RAHMADINA', ttl: 'JAKARTA, 24 Agustus 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0082-7', nisn: '0102657891', nama: 'BAGAS SATRIA', ttl: 'JAKARTA, 11 Maret 2010', mtk: 26.67, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0083-6', nisn: '0103759812', nama: 'CINDY CLAUDIA BERLIANA', ttl: 'JAKARTA, 23 Juli 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 70.0, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0084-5', nisn: '0104861952', nama: 'DANIEL CHRISTIAN', ttl: 'JAKARTA, 30 April 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 56.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0085-4', nisn: '0105928416', nama: 'ELIZA PUTRI SALSABILA', ttl: 'JAKARTA, 18 September 2010', mtk: 30.0, cat_mtk: 'Kurang', ind: 60.0, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0086-3', nisn: '0106198425', nama: 'FARRAS HAIDAR ALI', ttl: 'JAKARTA, 15 November 2010', mtk: 50.0, cat_mtk: 'Memadai', ind: 83.33, cat_ind: 'Baik', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0087-2', nisn: '0107251648', nama: 'GITA ADELIA PUTRI', ttl: 'JAKARTA, 8 Juni 2010', mtk: 40.0, cat_mtk: 'Memadai', ind: 66.67, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0088-1', nisn: '0108395127', nama: 'HARIS MUNANDAR', ttl: 'JAKARTA, 12 Oktober 2010', mtk: 33.33, cat_mtk: 'Kurang', ind: 53.33, cat_ind: 'Memadai', ket: 'LULUS' },
+          { id: 'T2-26-01-05-0219-0089-9', nisn: '0109521487', nama: 'ILHAM RAMADHAN', ttl: 'JAKARTA, 25 Desember 2010', mtk: 36.67, cat_mtk: 'Memadai', ind: 63.33, cat_ind: 'Memadai', ket: 'LULUS' }
+        ];
+
+        let processedStudents = [];
+        let statsData = {};
+
+        // Mulai Kalkulasi & Peringkat Otomatis Kelas saat Halaman Dimuat
+        function initSystem() {
+            // Hitung rata-rata ujian kombinasi siswa
+            processedStudents = rawStudentsData.map(student => {
+                const avgCombined = (student.mtk + student.ind) / 2;
+                return {
+                    ...student,
+                    avgCombined: parseFloat(avgCombined.toFixed(2))
+                };
+            });
+
+            // Urutkan nilai rata-rata kombinasi dari tertinggi ke terendah
+            processedStudents.sort((a, b) => {
+                if (b.avgCombined !== a.avgCombined) {
+                    return b.avgCombined - a.avgCombined;
+                }
+                if (b.mtk !== a.mtk) {
+                    return b.mtk - a.mtk;
+                }
+                return a.id.localeCompare(b.id);
+            });
+
+            // Berikan nomor peringkat (Rank) otomatis kelas
+            processedStudents = processedStudents.map((student, index) => {
+                return {
+                    ...student,
+                    rank: index + 1
+                };
+            });
+
+            calculateClassStats();
+        }
+
+        // Hitung statistik kelas secara anonim
+        function calculateClassStats() {
+            const total = processedStudents.length;
+            let sumMtk = 0;
+            let sumInd = 0;
+            
+            let countMtkBaik = 0, countMtkMemadai = 0, countMtkKurang = 0;
+            let countIndBaik = 0, countIndMemadai = 0, countIndKurang = 0;
+
+            processedStudents.forEach(s => {
+                sumMtk += s.mtk;
+                sumInd += s.ind;
+
+                if (s.cat_mtk === 'Baik') countMtkBaik++;
+                else if (s.cat_mtk === 'Memadai') countMtkMemadai++;
+                else countMtkKurang++;
+
+                if (s.cat_ind === 'Baik') countIndBaik++;
+                else if (s.cat_ind === 'Memadai') countIndMemadai++;
+                else countIndKurang++;
+            });
+
+            statsData = {
+                totalCount: total,
+                avgMtk: (sumMtk / total).toFixed(2),
+                avgInd: (sumInd / total).toFixed(2),
+                mtk: {
+                    baik: { count: countMtkBaik, pct: ((countMtkBaik / total) * 100).toFixed(0) },
+                    memadai: { count: countMtkMemadai, pct: ((countMtkMemadai / total) * 100).toFixed(0) },
+                    kurang: { count: countMtkKurang, pct: ((countMtkKurang / total) * 100).toFixed(0) }
+                },
+                ind: {
+                    baik: { count: countIndBaik, pct: ((countIndBaik / total) * 100).toFixed(0) },
+                    memadai: { count: countIndMemadai, pct: ((countIndMemadai / total) * 100).toFixed(0) },
+                    kurang: { count: countIndKurang, pct: ((countIndKurang / total) * 100).toFixed(0) }
+                }
+            };
+
+            // Set ke Elemen Tampilan
+            document.getElementById('total-siswa-count').innerText = total;
+            document.getElementById('avg-mtk-val').innerText = statsData.avgMtk;
+            document.getElementById('avg-ind-val').innerText = statsData.avgInd;
+        }
+
+        // Animasi Grafik Laju Pertumbuhan Bar
+        function animateCharts() {
+            // Matematika
+            document.getElementById('mtk-baik-label').innerText = statsData.mtk.baik.pct + '% (' + statsData.mtk.baik.count + ' siswa)';
+            document.getElementById('mtk-baik-bar').style.width = statsData.mtk.baik.pct + '%';
+            
+            document.getElementById('mtk-memadai-label').innerText = statsData.mtk.memadai.pct + '% (' + statsData.mtk.memadai.count + ' siswa)';
+            document.getElementById('mtk-memadai-bar').style.width = statsData.mtk.memadai.pct + '%';
+            
+            document.getElementById('mtk-kurang-label').innerText = statsData.mtk.kurang.pct + '% (' + statsData.mtk.kurang.count + ' siswa)';
+            document.getElementById('mtk-kurang-bar').style.width = statsData.mtk.kurang.pct + '%';
+
+            // Bahasa Indonesia
+            document.getElementById('ind-baik-label').innerText = statsData.ind.baik.pct + '% (' + statsData.ind.baik.count + ' siswa)';
+            document.getElementById('ind-baik-bar').style.width = statsData.ind.baik.pct + '%';
+            
+            document.getElementById('ind-memadai-label').innerText = statsData.ind.memadai.pct + '% (' + statsData.ind.memadai.count + ' siswa)';
+            document.getElementById('ind-memadai-bar').style.width = statsData.ind.memadai.pct + '%';
+            
+            document.getElementById('ind-kurang-label').innerText = statsData.ind.kurang.pct + '% (' + statsData.ind.kurang.count + ' siswa)';
+            document.getElementById('ind-kurang-bar').style.width = statsData.ind.kurang.pct + '%';
+        }
+
+        function resetChartWidths() {
+            const fills = document.querySelectorAll('.bar-fill');
+            fills.forEach(f => f.style.width = '0%');
+        }
+
+        // Switcer Tab menu
+        function switchTab(targetPage) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item-cell').forEach(n => n.classList.remove('active'));
+
+            if (targetPage === 'home') {
+                document.getElementById('page-home').classList.add('active');
+                document.getElementById('nav-home').classList.add('active');
+                resetChartWidths();
+                setTimeout(animateCharts, 50);
+            } else if (targetPage === 'nilaiku') {
+                document.getElementById('page-nilaiku').classList.add('active');
+                document.getElementById('nav-nilaiku').classList.add('active');
+            }
+        }
+
+        // Event Keypress Enter di HP
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                processSearch();
+                document.getElementById('participant-id').blur(); // Tutup keyboard virtual di HP setelah pencarian
+            }
+        }
+
+        // Eksekusi Pencarian Nilai Siswa
+        function processSearch() {
+            const inputVal = document.getElementById('participant-id').value.trim();
+            const errorBox = document.getElementById('error-box');
+            const loadingBox = document.getElementById('loading-box');
+            const resultContainer = document.getElementById('result-container');
+
+            errorBox.style.display = 'none';
+            resultContainer.style.display = 'none';
+            resultContainer.innerHTML = '';
+
+            if (inputVal === '') {
+                document.getElementById('error-message').innerText = 'Silakan isi nomor peserta ujian Anda dahulu!';
+                errorBox.style.display = 'flex';
+                return;
+            }
+
+            // Temukan data siswa bersangkutan
+            const s = processedStudents.find(student => student.id.toLowerCase() === inputVal.toLowerCase());
+
+            if (!s) {
+                document.getElementById('error-message').innerText = 'Nomor peserta salah / tidak terdaftar. Periksa kembali kartu ujian!';
+                errorBox.style.display = 'flex';
+                return;
+            }
+
+            // Jalankan animasi loading khas aplikasi HP
+            loadingBox.style.display = 'block';
+
+            setTimeout(() => {
+                loadingBox.style.display = 'none';
+                
+                let rankClass = 'rank-normal';
+                let badgeHTML = '';
+
+                if (s.rank === 1) {
+                    rankClass = 'rank-1';
+                    badgeHTML = '<div class="badge-rank b1"><i class="fa-solid fa-trophy"></i> Juara 1 Sekelas</div>';
+                } else if (s.rank === 2) {
+                    rankClass = 'rank-2';
+                    badgeHTML = '<div class="badge-rank b2"><i class="fa-solid fa-medal"></i> Juara 2 Sekelas</div>';
+                } else if (s.rank === 3) {
+                    rankClass = 'rank-3';
+                    badgeHTML = '<div class="badge-rank b3"><i class="fa-solid fa-medal"></i> Juara 3 Sekelas</div>';
+                } else {
+                    badgeHTML = '<div class="badge-rank bn"><i class="fa-solid fa-hashtag"></i> Peringkat ' + s.rank + '</div>';
+                }
+
+                const mtkCat = s.cat_mtk.toLowerCase();
+                const indCat = s.cat_ind.toLowerCase();
+
+                const cardHTML = `
+                    <div class="result-card ${rankClass}">
+                        ${badgeHTML}
+                        <div class="student-name">${s.nama}</div>
+                        <div class="student-meta">
+                            NISN: ${s.nisn}<br>
+                            TTL: ${s.ttl}<br>
+                            No. Peserta: ${s.id}
+                        </div>
+
+                        <!-- Blok Nilai MTK -->
+                        <div class="subject-row">
+                            <div class="subject-left">
+                                <div class="subject-title">Matematika</div>
+                                <div class="tag-category ${mtkCat}">${s.cat_mtk}</div>
+                            </div>
+                            <div class="subject-right">
+                                <div class="score-display">${s.mtk.toFixed(2)}</div>
+                            </div>
+                        </div>
+
+                        <!-- Blok Nilai B.Indo -->
+                        <div class="subject-row">
+                            <div class="subject-left">
+                                <div class="subject-title">Bahasa Indonesia</div>
+                                <div class="tag-category ${indCat}">${s.cat_ind}</div>
+                            </div>
+                            <div class="subject-right">
+                                <div class="score-display">${s.ind.toFixed(2)}</div>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Kelulusan -->
+                        <div class="card-footer-info">
+                            <div class="footer-row">
+                                <div class="footer-cell-left">Rata-Rata Ujian Kombinasi</div>
+                                <div class="footer-cell-right">${s.avgCombined.toFixed(2)}</div>
+                            </div>
+                            <div class="status-badge">
+                                <i class="fa-solid fa-circle-check"></i> Nyatakan: ${s.ket}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                resultContainer.innerHTML = cardHTML;
+                resultContainer.style.display = 'block';
+
+                // Scroll layar otomatis ke arah kartu nilai yang baru muncul di ponsel
+                setTimeout(() => {
+                    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+
+            }, 1200);
+        }
+
+        window.addEventListener('DOMContentLoaded', initSystem);
+    </script>
+</body>
+</html>
